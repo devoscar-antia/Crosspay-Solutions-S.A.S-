@@ -1,0 +1,18 @@
+flowchart TD
+    A[👤 Usuario] --> B{Acción}
+    B -->|Crear| C[📝 Formulario nuevo]
+    C --> D[📍 Geolocalización opcional]
+    D --> E[POST /api/clinics]
+    E --> F[💾 INSERT PostgreSQL]
+    F --> G[🗺️ Mostrar en mapa]
+
+    B -->|Editar| H[✏️ Formulario con datos]
+    H --> I[PUT /api/clinics/:id]
+    I --> J[💾 UPDATE PostgreSQL]
+    J --> G
+
+    B -->|Eliminar| K[⚠️ Confirmación]
+    K --> L[DELETE /api/clinics/:id]
+    L --> M[💾 DELETE PostgreSQL]
+    M --> G
+

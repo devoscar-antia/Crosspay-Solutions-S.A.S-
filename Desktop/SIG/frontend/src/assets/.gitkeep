@@ -1,0 +1,3 @@
+# Este directorio contiene los assets de la aplicación
+# Los iconos de Leaflet deben copiarse aquí desde node_modules/leaflet/dist/images/
+

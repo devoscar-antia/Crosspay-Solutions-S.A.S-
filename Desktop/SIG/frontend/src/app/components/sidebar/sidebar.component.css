@@ -1,0 +1,84 @@
+.sidebar-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+
+.sidebar-header {
+  padding: 20px;
+  background: white;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.loading-container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.loading-container p {
+  margin-top: 10px;
+  color: #666;
+}
+
+.error-message {
+  margin: 20px;
+  padding: 15px;
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 6px;
+  color: #c33;
+}
+
+.clinics-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.results-count {
+  padding: 10px 15px;
+  background: white;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.no-results p {
+  font-size: 16px;
+}
+
+/* Scrollbar personalizado */
+.clinics-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.clinics-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.clinics-list::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.clinics-list::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+

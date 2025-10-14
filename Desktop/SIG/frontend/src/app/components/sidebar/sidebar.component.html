@@ -1,0 +1,41 @@
+<div class="sidebar-container">
+  <div class="sidebar-header">
+    <h2>Consultorios Disponibles</h2>
+  </div>
+
+  <!-- Filtros -->
+  <app-filters (filterChange)="onFilterChange($event)"></app-filters>
+
+  <!-- Estadísticas -->
+  <app-stats></app-stats>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Cargando consultorios...</p>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="error" class="error-message">
+    <p>⚠️ {{ error }}</p>
+  </div>
+
+  <!-- Lista de clínicas -->
+  <div class="clinics-list" *ngIf="!loading && !error">
+    <div class="results-count">
+      <span>{{ clinics.length }} consultorio(s) encontrado(s)</span>
+    </div>
+
+    <app-clinic-card
+      *ngFor="let clinic of clinics"
+      [clinic]="clinic"
+      [selected]="selectedClinic?.id === clinic.id"
+      (clinicSelected)="onClinicSelect($event)"
+    >
+    </app-clinic-card>
+
+    <div *ngIf="clinics.length === 0" class="no-results">
+      <p>📭 No se encontraron consultorios con los filtros aplicados.</p>
+    </div>
+  </div>
+</div>

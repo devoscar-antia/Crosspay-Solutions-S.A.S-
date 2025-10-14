@@ -1,0 +1,36 @@
+<div class="filters-container">
+  <div class="filter-section">
+    <label for="search">🔍 Buscar consultorio</label>
+    <input
+      type="text"
+      id="search"
+      [(ngModel)]="searchText"
+      (input)="onSearchChange()"
+      placeholder="Nombre, dirección o localidad..."
+      class="filter-input"
+    />
+  </div>
+
+  <div class="filter-section">
+    <label for="localidad">🏘️ Filtrar por localidad</label>
+    <select
+      id="localidad"
+      [(ngModel)]="selectedLocalidad"
+      (change)="onLocalidadChange()"
+      class="filter-select"
+    >
+      <option value="">Todas las localidades</option>
+      <option *ngFor="let localidad of localidades" [value]="localidad">
+        {{ localidad }}
+      </option>
+    </select>
+  </div>
+
+  <button
+    *ngIf="searchText || selectedLocalidad"
+    (click)="clearFilters()"
+    class="clear-button"
+  >
+    ✖ Limpiar filtros
+  </button>
+</div>

@@ -1,0 +1,13 @@
+flowchart TD
+    A[⭐ Usuario] --> B[🖱️ Click en consultorio]
+    B --> C[📋 Ver detalles]
+    C --> D{Acción}
+    D -->|Ver| E[GET /api/reviews/clinic/:id]
+    E --> F[📊 Mostrar reviews + stats]
+    D -->|Crear| G[📝 Formulario review]
+    G --> H[⭐ Calificación 1-5]
+    H --> I[POST /api/reviews]
+    I --> J[💾 INSERT reviews]
+    J --> K[📈 Recalcular promedio]
+    K --> F
+

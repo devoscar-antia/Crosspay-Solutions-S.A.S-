@@ -1,0 +1,44 @@
+# Archivos grandes que no deben ir a git
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Archivos raster grandes
+*.tif
+*.tiff
+*.img
+
+# GeoPackage grandes
+*.gpkg
+
+# Backups
+*.bak
+*.backup
+*.tmp
+
+# Geoserver data dir (muy pesado)
+geoserver/data_dir/
+geoserver/logs/
+
+# QGIS temporales
+*.qgz~
+*.qgs~
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Datos muy grandes (>10MB)
+raw/*.shp
+raw/*.dbf
+raw/*.shx
+
+# Mantener los ejemplos pequeños
+!raw/ejemplo_*.geojson
+!processed/*.geojson
+

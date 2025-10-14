@@ -1,0 +1,32 @@
+{
+  "name": "pediatric-clinics-backend",
+  "version": "1.0.0",
+  "description": "Backend API para visualización de consultorios pediátricos en Bogotá",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "init-db": "node src/scripts/initDatabase.js",
+    "seed-data": "node src/scripts/seedData.js"
+  },
+  "keywords": [
+    "gis",
+    "postgresql",
+    "postgis",
+    "maps",
+    "pediatrics"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

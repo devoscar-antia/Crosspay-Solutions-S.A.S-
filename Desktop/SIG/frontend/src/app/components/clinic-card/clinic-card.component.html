@@ -1,0 +1,53 @@
+<div class="clinic-card" [class.selected]="selected" (click)="onCardClick()">
+  <div class="card-header">
+    <h3>{{ clinic.nombre }}</h3>
+    <span class="localidad-badge">{{ clinic.localidad }}</span>
+  </div>
+
+  <div class="card-body">
+    <div class="info-row">
+      <span class="icon">📍</span>
+      <span class="text">{{ clinic.direccion }}</span>
+    </div>
+
+    <div class="info-row" *ngIf="clinic.telefono">
+      <span class="icon">📞</span>
+      <span class="text">{{ clinic.telefono }}</span>
+    </div>
+
+    <div class="info-row" *ngIf="clinic.email">
+      <span class="icon">✉️</span>
+      <span class="text">{{ clinic.email }}</span>
+    </div>
+
+    <div
+      class="services"
+      *ngIf="clinic.servicios && clinic.servicios.length > 0"
+    >
+      <div class="services-header">
+        <span class="icon">🏥</span>
+        <strong>Servicios:</strong>
+      </div>
+      <div class="services-tags">
+        <span class="service-tag" *ngFor="let servicio of clinic.servicios">
+          {{ servicio }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer" *ngIf="clinic.distance !== undefined">
+    <span class="distance"
+      >📏 {{ (clinic.distance / 1000).toFixed(2) }} km de distancia</span
+    >
+  </div>
+
+  <!-- Componentes de reseñas cuando está seleccionado -->
+  <div class="reviews-section" *ngIf="selected">
+    <app-review-form [clinic]="clinic" (reviewSubmitted)="onReviewSubmitted()">
+    </app-review-form>
+
+    <app-reviews-list [clinicId]="clinic.id" [clinicName]="clinic.nombre">
+    </app-reviews-list>
+  </div>
+</div>

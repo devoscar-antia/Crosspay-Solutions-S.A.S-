@@ -1,0 +1,38 @@
+{
+  "name": "sig-pediatric-clinics",
+  "version": "1.0.0",
+  "description": "Sistema de Información Geográfica para consultorios pediátricos en Bogotá",
+  "scripts": {
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "setup:complete": "node scripts/setup_complete.js",
+    "setup:db": "psql -U postgres -f scripts/setup_database.sql",
+    "import:real-data": "node scripts/import_real_data.js",
+    "create:reviews-table": "node backend/src/scripts/createReviewsTable.js",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && npm start",
+    "build:frontend": "cd frontend && npm run build",
+    "sql:analysis": "psql -U postgres -d pediatric_clinics_db -f scripts/sql_analysis_queries.sql",
+    "sql:advanced": "psql -U postgres -d pediatric_clinics_db -f scripts/advanced_spatial_queries.sql",
+    "sql:connect": "psql -U postgres -d pediatric_clinics_db",
+    "test:api": "curl http://localhost:3000/api/health",
+    "fix:all": "npm run setup:complete"
+  },
+  "keywords": [
+    "gis",
+    "maps",
+    "angular",
+    "nodejs",
+    "postgresql",
+    "postgis",
+    "leaflet"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

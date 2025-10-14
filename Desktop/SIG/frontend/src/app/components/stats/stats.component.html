@@ -1,0 +1,33 @@
+<div class="stats-container">
+  <div class="stats-header" (click)="toggleDetails()">
+    <h3>📊 Estadísticas</h3>
+    <button class="toggle-button">
+      {{ showDetails ? "▼" : "▶" }}
+    </button>
+  </div>
+
+  <div class="stats-summary">
+    <div class="stat-box">
+      <span class="stat-value">{{ totalClinics }}</span>
+      <span class="stat-label">Total consultorios</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-value">{{ stats.length }}</span>
+      <span class="stat-label">Localidades</span>
+    </div>
+  </div>
+
+  <div class="stats-details" *ngIf="showDetails && !loading">
+    <div class="detail-header">
+      <strong>Distribución por localidad:</strong>
+    </div>
+    <div class="localidad-item" *ngFor="let stat of stats">
+      <span class="localidad-name">{{ stat.localidad }}</span>
+      <span class="localidad-count">{{ stat.total_consultorios }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="stats-loading">
+    <div class="mini-spinner"></div>
+  </div>
+</div>

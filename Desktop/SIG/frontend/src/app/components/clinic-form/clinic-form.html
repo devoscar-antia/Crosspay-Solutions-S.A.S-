@@ -1,0 +1,251 @@
+<div class="form-overlay" (click)="onClose()">
+  <div class="form-container" (click)="$event.stopPropagation()">
+    <div class="form-header">
+      <h2>{{ isEditMode ? 'Editar Consultorio' : 'Nuevo Consultorio' }}</h2>
+      <button class="close-btn" (click)="onClose()">&times;</button>
+    </div>
+
+    <form [formGroup]="clinicForm" (ngSubmit)="onSubmit()" class="clinic-form">
+      <!-- Mensajes de éxito/error -->
+      <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-error">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Información básica -->
+      <div class="form-section">
+        <h3>Información Básica</h3>
+
+        <div class="form-group">
+          <label for="nombre">
+            Nombre del Consultorio <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="nombre"
+            formControlName="nombre"
+            class="form-control"
+            [class.invalid]="isFieldInvalid('nombre')"
+            placeholder="Ej: Consultorio Pediátrico Santa Ana"
+          />
+          <span *ngIf="isFieldInvalid('nombre')" class="error-message">
+            {{ getFieldError('nombre') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">
+            Dirección <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            id="direccion"
+            formControlName="direccion"
+            class="form-control"
+            [class.invalid]="isFieldInvalid('direccion')"
+            placeholder="Ej: Calle 100 # 15-20"
+          />
+          <span *ngIf="isFieldInvalid('direccion')" class="error-message">
+            {{ getFieldError('direccion') }}
+          </span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input
+              type="tel"
+              id="telefono"
+              formControlName="telefono"
+              class="form-control"
+              placeholder="Ej: 601 234 5678"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-control"
+              [class.invalid]="isFieldInvalid('email')"
+              placeholder="Ej: contacto@consultorio.com"
+            />
+            <span *ngIf="isFieldInvalid('email')" class="error-message">
+              {{ getFieldError('email') }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clasificación -->
+      <div class="form-section">
+        <h3>Clasificación</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="clase"> Clase <span class="required">*</span> </label>
+            <select id="clase" formControlName="clase" class="form-control">
+              <option *ngFor="let clase of clases" [value]="clase.value">
+                {{ clase.label }}
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="localidad">
+              Localidad <span class="required">*</span>
+            </label>
+            <select
+              id="localidad"
+              formControlName="localidad"
+              class="form-control"
+              [class.invalid]="isFieldInvalid('localidad')"
+            >
+              <option value="">Seleccione una localidad</option>
+              <option *ngFor="let loc of localidades" [value]="loc">
+                {{ loc }}
+              </option>
+            </select>
+            <span *ngIf="isFieldInvalid('localidad')" class="error-message">
+              {{ getFieldError('localidad') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="codigo_localidad">Código Localidad</label>
+            <input
+              type="number"
+              id="codigo_localidad"
+              formControlName="codigo_localidad"
+              class="form-control"
+              placeholder="Ej: 11"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="codigo_upz">Código UPZ</label>
+            <input
+              type="number"
+              id="codigo_upz"
+              formControlName="codigo_upz"
+              class="form-control"
+              placeholder="Ej: 1"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tipo_prestador">Tipo de Prestador</label>
+            <input
+              type="text"
+              id="tipo_prestador"
+              formControlName="tipo_prestador"
+              class="form-control"
+              placeholder="Ej: IPS, Clínica, Hospital"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="servicio">Servicio</label>
+            <input
+              type="text"
+              id="servicio"
+              formControlName="servicio"
+              class="form-control"
+              placeholder="Ej: Pediatría, Urgencias"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Ubicación geográfica -->
+      <div class="form-section">
+        <h3>Ubicación Geográfica</h3>
+
+        <div class="location-help">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="getCurrentLocation()"
+          >
+            📍 Obtener mi ubicación
+          </button>
+          <small>O ingrese las coordenadas manualmente</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="latitude">
+              Latitud <span class="required">*</span>
+            </label>
+            <input
+              type="number"
+              step="any"
+              id="latitude"
+              formControlName="latitude"
+              class="form-control"
+              [class.invalid]="isFieldInvalid('latitude')"
+              placeholder="Ej: 4.6097"
+            />
+            <span *ngIf="isFieldInvalid('latitude')" class="error-message">
+              {{ getFieldError('latitude') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="longitude">
+              Longitud <span class="required">*</span>
+            </label>
+            <input
+              type="number"
+              step="any"
+              id="longitude"
+              formControlName="longitude"
+              class="form-control"
+              [class.invalid]="isFieldInvalid('longitude')"
+              placeholder="Ej: -74.0817"
+            />
+            <span *ngIf="isFieldInvalid('longitude')" class="error-message">
+              {{ getFieldError('longitude') }}
+            </span>
+          </div>
+        </div>
+
+        <small class="form-hint">
+          💡 Puede obtener las coordenadas desde
+          <a href="https://www.google.com/maps" target="_blank">Google Maps</a>
+        </small>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onClose()"
+          [disabled]="isSubmitting"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isSubmitting || clinicForm.invalid"
+        >
+          <span *ngIf="!isSubmitting"
+            >{{ isEditMode ? 'Actualizar' : 'Crear' }} Consultorio</span
+          >
+          <span *ngIf="isSubmitting">Guardando...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

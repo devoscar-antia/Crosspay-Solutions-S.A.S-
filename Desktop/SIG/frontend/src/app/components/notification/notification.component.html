@@ -1,0 +1,19 @@
+<div
+  class="notification"
+  [ngClass]="getTypeClass()"
+  [id]="notification.id"
+  (click)="close()"
+>
+  <div class="notification-content">
+    <div class="notification-icon">
+      {{ getIcon() }}
+    </div>
+    <div class="notification-text">
+      <div class="notification-title">{{ notification.title }}</div>
+      <div class="notification-message">{{ notification.message }}</div>
+    </div>
+    <button class="notification-close" (click)="close()" type="button">
+      ✕
+    </button>
+  </div>
+</div>

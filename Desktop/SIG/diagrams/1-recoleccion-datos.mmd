@@ -1,0 +1,13 @@
+flowchart TD
+    A[🌐 Inicio] --> B[📁 Cargar pediatria.geojson]
+    B --> C[🔍 Validar JSON]
+    C --> D{¿Válido?}
+    D -->|No| E[❌ Error]
+    D -->|Sí| F[🔍 Validar geometrías]
+    F --> G[🗄️ Conectar PostgreSQL]
+    G --> H[CREATE TABLE consultorios_pediatricos]
+    H --> I[🔄 Por cada feature...]
+    I --> J[INSERT con ST_MakePoint]
+    J --> K[📍 Crear índices GIST]
+    K --> L[✅ 320 registros importados]
+

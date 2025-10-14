@@ -1,0 +1,117 @@
+<div class="review-form-container">
+  <div class="review-header">
+    <h4>⭐ Evaluar Consultorio</h4>
+    <button class="toggle-btn" (click)="toggleForm()" [class.active]="showForm">
+      {{ showForm ? "Cancelar" : "Escribir Reseña" }}
+    </button>
+  </div>
+
+  <div class="review-form" *ngIf="showForm && clinic">
+    <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+      <!-- Información del consultorio -->
+      <div class="clinic-info">
+        <h5>{{ clinic.nombre }}</h5>
+        <p class="clinic-location">
+          {{ clinic.localidad }} - {{ clinic.direccion }}
+        </p>
+      </div>
+
+      <!-- Nombre del evaluador -->
+      <div class="form-group">
+        <label for="reviewer_name">Tu nombre *</label>
+        <input
+          type="text"
+          id="reviewer_name"
+          formControlName="reviewer_name"
+          placeholder="Ingresa tu nombre"
+          [class.invalid]="isFieldInvalid('reviewer_name')"
+        />
+        <div class="error-message" *ngIf="isFieldInvalid('reviewer_name')">
+          {{ getFieldError("reviewer_name") }}
+        </div>
+      </div>
+
+      <!-- Calificación con estrellas -->
+      <div class="form-group">
+        <label>Calificación *</label>
+        <div class="star-rating">
+          <span
+            *ngFor="let star of getStarsArray()"
+            class="star"
+            [class.active]="star <= reviewForm.get('rating')?.value"
+            (click)="setRating(star)"
+          >
+            ⭐
+          </span>
+          <span class="rating-text">
+            {{ reviewForm.get("rating")?.value }}/5 estrellas
+          </span>
+        </div>
+      </div>
+
+      <!-- Fecha de visita -->
+      <div class="form-group">
+        <label for="fecha_visita">Fecha de visita *</label>
+        <input
+          type="date"
+          id="fecha_visita"
+          formControlName="fecha_visita"
+          [class.invalid]="isFieldInvalid('fecha_visita')"
+        />
+        <div class="error-message" *ngIf="isFieldInvalid('fecha_visita')">
+          {{ getFieldError("fecha_visita") }}
+        </div>
+      </div>
+
+      <!-- Comentario general -->
+      <div class="form-group">
+        <label for="comment">Comentario general *</label>
+        <textarea
+          id="comment"
+          formControlName="comment"
+          placeholder="Describe brevemente tu experiencia (mínimo 10 caracteres)"
+          rows="3"
+          [class.invalid]="isFieldInvalid('comment')"
+        ></textarea>
+        <div class="error-message" *ngIf="isFieldInvalid('comment')">
+          {{ getFieldError("comment") }}
+        </div>
+      </div>
+
+      <!-- Experiencia detallada -->
+      <div class="form-group">
+        <label for="experience">Experiencia detallada *</label>
+        <textarea
+          id="experience"
+          formControlName="experience"
+          placeholder="Cuéntanos más detalles sobre tu visita: atención, instalaciones, tiempo de espera, etc. (mínimo 20 caracteres)"
+          rows="4"
+          [class.invalid]="isFieldInvalid('experience')"
+        ></textarea>
+        <div class="error-message" *ngIf="isFieldInvalid('experience')">
+          {{ getFieldError("experience") }}
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="toggleForm()">
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isSubmitting || reviewForm.invalid"
+        >
+          <span *ngIf="isSubmitting">Enviando...</span>
+          <span *ngIf="!isSubmitting">Enviar Reseña</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Mensaje cuando no hay consultorio seleccionado -->
+  <div class="no-clinic-message" *ngIf="!clinic">
+    <p>Selecciona un consultorio para evaluarlo</p>
+  </div>
+</div>
